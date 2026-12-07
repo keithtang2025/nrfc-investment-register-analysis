@@ -1,0 +1,80 @@
+table dim_investee
+	lineageTag: 0100d6ec-222f-5393-a376-a8e389840db3
+
+	column investee_id
+		dataType: string
+		isHidden
+		lineageTag: 33f1f5ea-9b36-5a74-8bdc-f79c3d6e5b1e
+		summarizeBy: none
+		sourceColumn: investee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column investee_name
+		dataType: string
+		lineageTag: 7819a72e-0a97-5772-a759-83272030e243
+		summarizeBy: none
+		sourceColumn: investee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column hq_state
+		dataType: string
+		lineageTag: d5dac50f-ac92-5940-aa2d-40369edc2fde
+		summarizeBy: none
+		sourceColumn: hq_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column listing_status
+		dataType: string
+		lineageTag: 24597b42-b025-55bf-b63a-13cca061a61a
+		summarizeBy: none
+		sourceColumn: listing_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_exchange
+		dataType: string
+		lineageTag: 8d104ccd-79ef-57e0-8021-c6cb5e0da4b8
+		summarizeBy: none
+		sourceColumn: issuer_exchange
+
+		annotation SummarizationSetBy = Automatic
+
+	column issuer_ticker
+		dataType: string
+		lineageTag: 6b7252eb-9f64-505d-a8d3-184aa8c6b298
+		summarizeBy: none
+		sourceColumn: issuer_ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column nrfc_security_listed
+		dataType: string
+		lineageTag: 388d6c0f-190a-5a80-85d1-650ef459cb22
+		summarizeBy: none
+		sourceColumn: nrfc_security_listed
+
+		annotation SummarizationSetBy = Automatic
+
+	column listing_note
+		dataType: string
+		lineageTag: 91912545-4413-526b-9870-f341348ab3e8
+		summarizeBy: none
+		sourceColumn: listing_note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_investee = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\dim_investee.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"investee_id", type text}, {"investee_name", type text}, {"hq_state", type text}, {"listing_status", type text}, {"issuer_exchange", type text}, {"issuer_ticker", type text}, {"nrfc_security_listed", type text}, {"listing_note", type text}}, "en-AU")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

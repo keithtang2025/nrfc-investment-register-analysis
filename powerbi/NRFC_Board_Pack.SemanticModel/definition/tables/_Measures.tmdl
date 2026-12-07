@@ -1,0 +1,223 @@
+table _Measures
+	lineageTag: 4b2f3088-0427-50b6-9352-25ce4d678a35
+
+	measure 'Committed ($m)' =
+			CALCULATE (
+			    SUM ( fact_commitment[amount_reported_m] ),
+			    fact_commitment[nested_in_parent] = FALSE ()
+			)
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: 5c9c2936-fc61-597f-b508-192fbac49c5e
+
+	measure 'Contracted ($m)' =
+			CALCULATE (
+			    SUM ( fact_commitment[amount_contracted_m] ),
+			    fact_commitment[nested_in_parent] = FALSE ()
+			)
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: 84e9e70b-94d3-5315-a7a2-b772f082d22d
+
+	measure 'Committed, signed ($m)' =
+			CALCULATE (
+			    [Committed ($m)],
+			    NOT ISBLANK ( fact_commitment[contract_date_key] )
+			)
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: 1ef5bd3e-afce-51c4-a508-907a3b39e252
+
+	measure 'Not yet signed ($m)' = [Committed ($m)] - [Committed, signed ($m)]
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: 24a46b4f-be78-5b05-b4a6-83fdb9fe34aa
+
+	measure 'Investments (#)' =
+			CALCULATE (
+			    COUNTROWS ( fact_commitment ),
+			    fact_commitment[nested_in_parent] = FALSE ()
+			)
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: f1b4b15e-c618-5db6-afcf-87aee8c75c78
+
+	measure 'Investees (#)' = DISTINCTCOUNT ( fact_commitment[investee_id] )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: f028dd00-466c-57df-bfbf-090a32abb751
+
+	measure 'Average ticket ($m)' = DIVIDE ( [Committed ($m)], [Investments (#)] )
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: ca2e82c0-0a41-59e5-966a-6b80c99efe10
+
+	measure '% of $15bn fund' = DIVIDE ( [Committed ($m)], 15000 )
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: ef854f01-f0dd-5a64-ada4-87d623f3e4e2
+
+	measure 'Approved, not committed ($m)' = SUM ( fact_pipeline[approved_limit_m] )
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: d01eff80-e738-5d42-916f-94aea90d6bc4
+
+	measure 'Committed by contract date ($m)' =
+			CALCULATE (
+			    [Committed ($m)],
+			    USERELATIONSHIP ( fact_commitment[contract_date_key], dim_date[date_key] )
+			)
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: cc94aed2-9b9d-59b3-ab1e-573e50b58eae
+
+	measure 'Cumulative committed ($m)' =
+			VAR lastDeal = CALCULATE ( MAX ( fact_commitment[announce_date_key] ), ALL ( dim_date ) )
+			VAR periodStart = MIN ( dim_date[date_key] )
+			RETURN
+			    IF (
+			        periodStart > lastDeal,
+			        BLANK (),
+			        CALCULATE ( [Committed ($m)], FILTER ( ALL ( dim_date ), dim_date[date] <= MAX ( dim_date[date] ) ) )
+			    )
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: 21693c6d-8c8e-55c6-9443-ce1bbb69d9ad
+
+	measure 'Committed, prior FY ($m)' =
+			VAR thisFY = SELECTEDVALUE ( dim_date[financial_year] )
+			VAR priorFY = "FY" & ( VALUE ( RIGHT ( thisFY, 4 ) ) - 1 )
+			RETURN
+			    CALCULATE ( [Committed ($m)], ALL ( dim_date ), dim_date[financial_year] = priorFY )
+		formatString: #,0.0
+		displayFolder: Amounts
+		lineageTag: 03b24afa-f599-5642-b9f0-8141b9211faf
+
+	measure 'Growth vs prior FY %' = DIVIDE ( [Committed ($m)] - [Committed, prior FY ($m)], [Committed, prior FY ($m)] )
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: 6df54855-f4c2-5374-9125-06125e2369d5
+
+	measure 'Share of committed %' =
+			DIVIDE (
+			    [Committed ($m)],
+			    CALCULATE ( [Committed ($m)], ALL ( dim_investee ), ALL ( dim_priority_area ), ALL ( dim_instrument ) )
+			)
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: ca25aa87-4737-5e9d-9ef0-f06e7209fd72
+
+	measure 'Top 10 share %' =
+			VAR total = [Committed ($m)]
+			VAR top10 =
+			    SUMX ( TOPN ( 10, VALUES ( dim_investee[investee_id] ), [Committed ($m)] ), [Committed ($m)] )
+			RETURN
+			    DIVIDE ( top10, total )
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: aed7fcbc-ca94-5196-b0dd-e4179aab813b
+
+	measure 'HHI (investee)' =
+			VAR total = [Committed ($m)]
+			RETURN
+			    SUMX ( VALUES ( dim_investee[investee_id] ), DIVIDE ( [Committed ($m)], total ) ^ 2 ) * 10000
+		formatString: #,0
+		displayFolder: Mix
+		lineageTag: d73f0b47-9af3-57aa-a161-98e9450436ba
+
+	measure 'Equity and equity-like %' = DIVIDE ( COALESCE ( CALCULATE ( [Committed ($m)], KEEPFILTERS ( dim_instrument[instrument_class] IN { "Equity", "Equity-like" } ) ), 0 ), [Committed ($m)] )
+		formatString: 0.0%
+		displayFolder: Mix
+		lineageTag: 5e5184fa-3c40-5494-bff9-ed0962192f1f
+
+	measure 'Reported minus contracted ($m)' =
+			CALCULATE (
+			    [Committed ($m)] - [Contracted ($m)],
+			    NOT ISBLANK ( fact_commitment[amount_contracted_m] )
+			)
+		formatString: #,0.0
+		displayFolder: Data quality
+		lineageTag: f7697dd1-d5fa-51fa-85d2-becfc6f79d95
+
+	measure 'Breaks (#)' = COUNTROWS ( breaks )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 3445801d-33b8-559b-a23e-983079918115
+
+	measure 'High breaks (#)' = CALCULATE ( COUNTROWS ( breaks ), breaks[severity] = "High" )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 9cc0e8da-922c-5f17-a87a-4a8619793cb4
+
+	measure 'Controls passed' =
+			VAR passed = CALCULATE ( COUNTROWS ( control_totals ), control_totals[status] = "Pass" )
+			RETURN
+			    passed & " of " & COUNTROWS ( control_totals )
+		displayFolder: Data quality
+		lineageTag: 778e86e5-2fdd-522e-bbc4-90bc487c1f56
+
+	measure 'Low-confidence names (#)' = CALCULATE ( COUNTROWS ( fact_commitment ), fact_commitment[match_confidence] = "low" )
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: 910ef967-1212-53c5-896f-854310b2b608
+
+	measure 'Employees, latest (#)' = CALCULATE ( SUM ( fact_headcount[employees] ), fact_headcount[is_latest] = TRUE () )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 8c077779-59ca-5e89-a533-2f1d96b9f352
+
+	measure 'Ongoing jobs expected (#)' = CALCULATE ( SUM ( fact_headcount[jobs_expected_ongoing] ), fact_headcount[is_latest] = TRUE () )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: 469d15a0-cde5-54b5-ae11-d43de34f75f5
+
+	measure 'Temporary jobs expected (#)' = CALCULATE ( SUM ( fact_headcount[jobs_expected_temporary] ), fact_headcount[is_latest] = TRUE () )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: a90ce625-3a20-5ed7-9860-7b517fd52b61
+
+	measure 'Investees with headcount (#)' = CALCULATE ( COUNTROWS ( fact_headcount ), fact_headcount[is_latest] = TRUE (), NOT ISBLANK ( fact_headcount[employees] ) )
+		formatString: #,0
+		displayFolder: Counts
+		lineageTag: b3bb86ba-5f6f-5a4e-812e-71452b472200
+
+	measure '% signed' = DIVIDE ( [Committed, signed ($m)], [Committed ($m)] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 819ff4e2-783d-4dda-a08f-48383fde5c6a
+
+	measure 'Bar colour (portfolio)' = VAR _total = [Committed ($m)] VAR _erp = CALCULATE ( [Committed ($m)], KEEPFILTERS ( dim_portfolio[portfolio] = "Economic Resilience Program" ) ) RETURN IF ( _total > 0 && _erp = _total, "#118DFF", "#12239E" )
+		lineageTag: d68e8a3a-b9c0-4e3c-9394-072875d64196
+
+	measure 'Sub-fund cap ($m)' = SUM ( dim_portfolio[mandate_cap_m] )
+		lineageTag: 0f187f5c-4f95-4b29-9301-8ded446bdade
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sub-fund committed ($m)' = IF ( NOT ISBLANK ( [Sub-fund cap ($m)] ), COALESCE ( [Committed ($m)], 0 ) )
+		lineageTag: a9157005-9b4c-4c6f-ab57-e5a2076061c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sub-fund used %' = DIVIDE ( [Sub-fund committed ($m)], [Sub-fund cap ($m)] )
+		formatString: 0%;-0%;0%
+		lineageTag: 2387f9a0-d9b7-43c2-adde-cedd1cbde72b
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 54dc87b5-07d0-5406-9154-a36e8956c728
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = Int64.Type], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+table dim_priority_area
+	lineageTag: d8adf18a-de62-5481-bcc3-17171c73169f
+
+	column priority_area_id
+		dataType: string
+		isHidden
+		lineageTag: e5b82c66-1fb4-5338-a15b-eaec1cdd1420
+		summarizeBy: none
+		sourceColumn: priority_area_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_area
+		dataType: string
+		lineageTag: 1c59134f-5995-59e2-b4a5-55e2add67582
+		summarizeBy: none
+		sourceColumn: priority_area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_priority_area = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\dim_priority_area.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"priority_area_id", type text}, {"priority_area", type text}}, "en-AU"),
+				  #"Replaced value" = Table.ReplaceValue(Typed, "Not applicable", "ERP (priority area not tagged)", Replacer.ReplaceValue, {"priority_area"})
+				in
+				    #"Replaced value"
+
+	annotation PBI_ResultType = Table
+

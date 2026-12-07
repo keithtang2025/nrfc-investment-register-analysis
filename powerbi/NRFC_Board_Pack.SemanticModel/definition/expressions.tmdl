@@ -1,0 +1,5 @@
+expression RepoPath = "C:\CHANGE-ME\nrfc-investment-register" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 88721f27-255b-502e-ac28-e8c68e2bab64
+
+	annotation PBI_ResultType = Text
+

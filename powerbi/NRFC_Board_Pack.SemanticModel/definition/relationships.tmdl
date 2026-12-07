@@ -1,0 +1,45 @@
+relationship 76e56621-b015-55c4-b356-d90b7f444d97
+	fromColumn: fact_commitment.investee_id
+	toColumn: dim_investee.investee_id
+
+relationship bc9838d8-45f9-51b0-8ac8-4b580f1268cd
+	fromColumn: fact_commitment.instrument_id
+	toColumn: dim_instrument.instrument_id
+
+relationship 0e7d4fac-0893-5764-b9f5-3ae71ba20a53
+	fromColumn: fact_commitment.priority_area_id
+	toColumn: dim_priority_area.priority_area_id
+
+relationship 4a952f2d-ae44-508d-af46-a910def71e52
+	fromColumn: fact_commitment.portfolio_id
+	toColumn: dim_portfolio.portfolio_id
+
+relationship 8adf51de-1dd3-5473-8839-cda0d2e13d56
+	fromColumn: fact_commitment.announce_date_key
+	toColumn: dim_date.date_key
+
+relationship 4ab5bc7e-a860-5d4e-be3a-b6f658a2d170
+	isActive: false
+	fromColumn: fact_commitment.contract_date_key
+	toColumn: dim_date.date_key
+
+relationship 322d9b89-37e0-556e-a802-8980159839eb
+	fromColumn: fact_pipeline.investee_id
+	toColumn: dim_investee.investee_id
+
+relationship 508d6b59-693d-5695-b29c-6806d687655d
+	fromColumn: fact_pipeline.priority_area_id
+	toColumn: dim_priority_area.priority_area_id
+
+relationship a26f2a3e-5d7c-50bc-8c9d-794f55a92537
+	fromColumn: fact_pipeline.portfolio_id
+	toColumn: dim_portfolio.portfolio_id
+
+relationship 61d9c97c-79bd-5955-9936-a6e4df640df7
+	fromColumn: fact_headcount.investee_id
+	toColumn: dim_investee.investee_id
+
+relationship c4e8bab8-2877-52b7-ab8d-62c1d54843dd
+	fromColumn: breaks.commitment_id
+	toColumn: fact_commitment.commitment_id
+

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "commitments",
+  "position": {
+    "x": 24,
+    "y": 200,
+    "z": 4000,
+    "width": 1232,
+    "height": 220,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_commitment"
+                    }
+                  },
+                  "Property": "commitment_id"
+                }
+              },
+              "queryRef": "fact_commitment.commitment_id",
+              "nativeQueryRef": "ID",
+              "displayName": "ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "dim_date.date",
+              "nativeQueryRef": "Announced",
+              "displayName": "Announced"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_instrument"
+                    }
+                  },
+                  "Property": "instrument"
+                }
+              },
+              "queryRef": "dim_instrument.instrument",
+              "nativeQueryRef": "Instrument",
+              "displayName": "Instrument"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Committed ($m)"
+                }
+              },
+              "queryRef": "_Measures.Committed ($m)",
+              "nativeQueryRef": "Committed ($m)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Contracted ($m)"
+                }
+              },
+              "queryRef": "_Measures.Contracted ($m)",
+              "nativeQueryRef": "Contracted ($m)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_commitment"
+                    }
+                  },
+                  "Property": "is_follow_on"
+                }
+              },
+              "queryRef": "fact_commitment.is_follow_on",
+              "nativeQueryRef": "Follow-on",
+              "displayName": "Follow-on"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_commitment"
+                    }
+                  },
+                  "Property": "parent_commitment_id"
+                }
+              },
+              "queryRef": "fact_commitment.parent_commitment_id",
+              "nativeQueryRef": "Parent",
+              "displayName": "Parent"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Commitments'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

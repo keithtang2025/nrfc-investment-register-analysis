@@ -1,0 +1,269 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "register",
+  "position": {
+    "x": 244.13373860182372,
+    "y": 79.756838905775084,
+    "z": 6000,
+    "height": 628,
+    "width": 996,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_commitment"
+                    }
+                  },
+                  "Property": "commitment_id"
+                }
+              },
+              "queryRef": "fact_commitment.commitment_id",
+              "nativeQueryRef": "ID",
+              "displayName": "ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_investee"
+                    }
+                  },
+                  "Property": "investee_name"
+                }
+              },
+              "queryRef": "dim_investee.investee_name",
+              "nativeQueryRef": "Investee",
+              "displayName": "Investee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "dim_date.date",
+              "nativeQueryRef": "Announced",
+              "displayName": "Announced"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_instrument"
+                    }
+                  },
+                  "Property": "instrument"
+                }
+              },
+              "queryRef": "dim_instrument.instrument",
+              "nativeQueryRef": "Instrument",
+              "displayName": "Instrument"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_priority_area"
+                    }
+                  },
+                  "Property": "priority_area"
+                }
+              },
+              "queryRef": "dim_priority_area.priority_area",
+              "nativeQueryRef": "Priority area",
+              "displayName": "Priority area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_portfolio"
+                    }
+                  },
+                  "Property": "portfolio"
+                }
+              },
+              "queryRef": "dim_portfolio.portfolio",
+              "nativeQueryRef": "Portfolio",
+              "displayName": "Portfolio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_investee"
+                    }
+                  },
+                  "Property": "listing_status"
+                }
+              },
+              "queryRef": "dim_investee.listing_status",
+              "nativeQueryRef": "Listing",
+              "displayName": "Listing"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_investee"
+                    }
+                  },
+                  "Property": "issuer_ticker"
+                }
+              },
+              "queryRef": "dim_investee.issuer_ticker",
+              "nativeQueryRef": "Ticker",
+              "displayName": "Ticker"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Committed ($m)"
+                }
+              },
+              "queryRef": "_Measures.Committed ($m)",
+              "nativeQueryRef": "Committed ($m)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Contracted ($m)"
+                }
+              },
+              "queryRef": "_Measures.Contracted ($m)",
+              "nativeQueryRef": "Contracted ($m)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_commitment"
+                    }
+                  },
+                  "Property": "match_confidence"
+                }
+              },
+              "queryRef": "fact_commitment.match_confidence",
+              "nativeQueryRef": "Name confidence",
+              "displayName": "Name confidence"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_investee"
+                  }
+                },
+                "Property": "listing_status"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "318.79027496523463D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_investee.investee_name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "284.8905773432101D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_priority_area.priority_area"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "192.43857878621696D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_portfolio.portfolio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "247.89253117696734D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_investee.listing_status"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

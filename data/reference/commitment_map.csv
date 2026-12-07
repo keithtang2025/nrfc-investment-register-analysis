@@ -1,0 +1,42 @@
+commitment_id,investee_name,s82_row_id,contract_key,parent_commitment_id,instrument,primary_priority_area,portfolio,status,match_confidence,match_note
+C001,Resource Capital Funds (RCF Innovation strategy),Q4-2024-01,FY2025-2,,Fund commitment,Value-add in resources,General,Committed,high,Reference 001 in s82 report; nrf.gov.au lists $100m commitment
+C002,Russell Mineral Equipment,Q4-2024-02,FY2025-1,C001,Convertible note,Value-add in resources,General,Committed,high,Reference 001A: deployed as part of the 001 fund commitment
+C003,Quantum Brilliance,Q4-2024-03,FY2025-3,,Equity,Enabling capabilities,General,Committed,high,Name confirmed by contract listing and nrf.gov.au
+C004,Myriota,Q4-2024-04,FY2025-4,,Equity,Enabling capabilities,General,Committed,high,Name confirmed by contract listing and nrf.gov.au
+C005,Vault Cloud,Q4-2024-05,FY2025-5,,Convertible note,Enabling capabilities,General,Committed,high,Contract counterparty Vault Systems Pty Ltd
+C006,Arafura Rare Earths,Q1-2025-01,FY2025-6,,Convertible note,Value-add in resources,General,Committed,high,Nolans project NT
+C007,Harrison.ai,Q1-2025-02,FY2025-7,,Equity,Medical science,General,Committed,high,s82 lists two priority areas; nrf.gov.au primary is Medical science
+C008,QuintessenceLabs,Q1-2025-03,FY2025-8,,Equity,Enabling capabilities,General,Committed,high,
+C009,PolyActiva,Q2-2025-01,FY2025-9,,Convertible note,Medical science,General,Committed,medium,Q2 2025 s82 report could not be retrieved; row backfilled from contract listing
+C010,Brandon Capital (BB6 fund),Q2-2025-02,FY2025-10,,Fund commitment,Medical science,General,Committed,medium,Q2 2025 s82 report could not be retrieved; row backfilled from contract listing
+C011,Liontown Resources,Q3-2025-01,FY2026-11,,Equity,Value-add in resources,General,Committed,high,Kathleen Valley lithium
+C012,Synchron,Q3-2025-02,FY2026-14,,Equity,Medical science,General,Committed,high,USD investment converted to AUD
+C013,Morse Micro,Q3-2025-03,FY2026-12,,Equity,Enabling capabilities,General,Committed,high,Series C participant
+C014,Hypersonix Launch Systems,Q4-2025-01,FY2026-13,,Equity,Defence capability,General,Committed,high,
+C015,Australian Sovereign Defence and Advanced Manufacturing (ASDAM),Q4-2025-02,FY2026-15,,Debt,Defence capability,General,Committed,high,
+C016,Patties Food Group,Q4-2025-03,FY2026-16,,Debt,"Value-add in agriculture, forestry and fisheries",General,Committed,high,Contract counterparty Piranha BidCo Pty Ltd
+C017,Intellihub,Q4-2025-04,FY2026-17,,Debt,Renewables and low emission technologies,General,Committed,high,
+C018,The Arnott's Group,Q4-2025-05,FY2026-18,,Debt,"Value-add in agriculture, forestry and fisheries",General,Committed,high,
+C019,Omniscient Neurotechnology,Q4-2025-06,FY2026-19,,Equity,Medical science,General,Committed,high,
+C020,Gilmour Space Technologies,Q4-2025-07,FY2026-20,,Equity,Defence capability,General,Committed,high,Preferred equity
+C021,Diraq,Q4-2025-08,FY2026-22,,Equity,Enabling capabilities,General,Committed,high,
+C022,Applied Electric Vehicles,Q4-2025-09,FY2026-21,,Equity,Transport,General,Committed,high,
+C023,Alpha HPA,Q1-2026-01,FY2026-31,,Equity,Value-add in resources,General,Committed,high,
+C024,Advanced Navigation,Q1-2026-02,FY2026-29,,Equity,Defence capability,General,Committed,high,Preferred equity
+C025,Macquarie Technology Group,Q1-2026-03,FY2026-30,,Hybrid note,Enabling capabilities,General,Committed,high,
+C026,Liquid Instruments,Q1-2026-04,FY2026-25,,Equity,Enabling capabilities,General,Committed,high,
+C027,Silicon Quantum Computing,Q1-2026-05,FY2026-27,,SAFE note,Enabling capabilities,General,Committed,high,s82 describes it as equity; contract is a SAFE note
+C028,Syenta,Q2-2026-01,FY2026-26,,Equity,Enabling capabilities,General,Committed,high,Contract counterparty Spark3D Pty Ltd
+C029,Silicon Quantum Computing,Q2-2026-02,FY2026-28,C027,SAFE note,Enabling capabilities,General,Committed,high,Follow-on; nrf.gov.au shows $60m total for SQC
+C030,Southern Launch,Q2-2026-03,FY2026-24,,Equity,Enabling capabilities,General,Committed,high,
+C031,Austal Defence Australia,Q2-2026-04,,,Debt,Defence capability,General,Committed,high,Not in the FY2026 contract listing
+C032,Emesent,Q2-2026-05,FY2026-23,,Debt,Enabling capabilities,General,Committed,high,s82 tags Value-add in resources; nrf.gov.au primary is Enabling capabilities
+C033,Built Living,Q2-2026-06,,,Debt,Enabling capabilities,General,Committed,high,Not in the FY2026 contract listing
+C034,Economic Resilience Program: participating banks,Q2-2026-07,FY2026-32,,Bank loan facility,Not applicable,Economic Resilience Program,Committed,high,Bank Participation Program tranche 1; seven bank agreements
+C035,Undisclosed (shareholding transferred from DISR),Q3-2026-01,,,Equity transfer,Enabling capabilities,General,Committed,low,Investee not named in the report; verify before quoting
+C036,Q-CTRL,Q3-2026-02,,,Equity,Enabling capabilities,General,Committed,medium,Matched on amount and sector to a reported AUD 70m Q-CTRL investment
+C037,Quantum Brilliance,Q3-2026-03,,C003,Equity,Enabling capabilities,General,Committed,medium,Follow-on; press reports an extra $10m taking NRFC backing to $23m
+C038,Global Resource Recovery,Q3-2026-04,,,Debt,Value-add in resources,General,Committed,high,Darwin chemical waste recycler
+C039,HEO,Q3-2026-05,,,Equity,Defence capability,General,Committed,high,
+C040,Economic Resilience Program: participating banks,Q3-2026-06,,C034,Bank loan facility,Not applicable,Economic Resilience Program,Committed,high,Bank Participation Program tranche 2
+P001,Donald Rare Earth and Mineral Sands Project,,,,Not yet set,Value-add in resources,General,Conditionally approved,high,Conditional approval of up to $110m; not a commitment

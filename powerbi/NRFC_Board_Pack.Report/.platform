@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NRFC_Board_Pack"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b33d615b-985e-40da-a602-641ffb4f193d"
+  }
+}

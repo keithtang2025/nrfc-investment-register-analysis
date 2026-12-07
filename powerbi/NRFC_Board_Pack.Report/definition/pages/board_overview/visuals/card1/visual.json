@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "card1",
+  "position": {
+    "x": 24,
+    "y": 80,
+    "z": 3000,
+    "height": 104,
+    "width": 205,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Committed ($m)"
+                }
+              },
+              "queryRef": "_Measures.Committed ($m)",
+              "nativeQueryRef": "Committed ($m)",
+              "displayName": "Committed ($m)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

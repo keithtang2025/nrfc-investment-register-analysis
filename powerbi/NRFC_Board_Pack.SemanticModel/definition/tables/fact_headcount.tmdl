@@ -1,0 +1,121 @@
+table fact_headcount
+	lineageTag: 6f4ff101-e4ba-5d75-b4d0-7beb9c3992bc
+
+	column investee_id
+		dataType: string
+		isHidden
+		lineageTag: 1ef079ab-9729-5e3b-814b-c15013210513
+		summarizeBy: none
+		sourceColumn: investee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column observed_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 282f2edc-e96f-57ec-a3be-73d6f80df13b
+		summarizeBy: none
+		sourceColumn: observed_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employees
+		dataType: int64
+		lineageTag: 9477e4b3-c034-5f63-b46b-f335fbefabdf
+		summarizeBy: none
+		sourceColumn: employees
+
+		annotation SummarizationSetBy = Automatic
+
+	column employees_qualifier
+		dataType: string
+		lineageTag: 5d926a84-a696-5d09-b0a4-ce98fc880d86
+		summarizeBy: none
+		sourceColumn: employees_qualifier
+
+		annotation SummarizationSetBy = Automatic
+
+	column scope
+		dataType: string
+		lineageTag: 1639111b-5b4f-596c-8ce3-a3b2f8836a3b
+		summarizeBy: none
+		sourceColumn: scope
+
+		annotation SummarizationSetBy = Automatic
+
+	column workforce_target
+		dataType: int64
+		lineageTag: 6699a296-955b-5ec0-8626-ff406e3064e9
+		summarizeBy: none
+		sourceColumn: workforce_target
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobs_expected_ongoing
+		dataType: int64
+		lineageTag: cff73529-e60e-5933-9c88-039c261abb35
+		summarizeBy: none
+		sourceColumn: jobs_expected_ongoing
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobs_expected_temporary
+		dataType: int64
+		lineageTag: 0d03f1d2-6adf-5687-b2fb-44344adc9317
+		summarizeBy: none
+		sourceColumn: jobs_expected_temporary
+
+		annotation SummarizationSetBy = Automatic
+
+	column jobs_qualifier
+		dataType: string
+		lineageTag: f06caf8b-6bf2-5cb8-bea1-2805a0fd55fc
+		summarizeBy: none
+		sourceColumn: jobs_qualifier
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_latest
+		dataType: boolean
+		lineageTag: 6645bf1d-101e-5b25-9af2-fc107a46a48d
+		summarizeBy: none
+		sourceColumn: is_latest
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 0e423a43-0752-56b8-b230-5226d8b88131
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_url
+		dataType: string
+		lineageTag: f3cd7c3f-a4f4-5fe8-a8ce-e8f434097368
+		summarizeBy: none
+		sourceColumn: source_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column note
+		dataType: string
+		lineageTag: c7ba9857-6680-5ee7-97de-3fda49751689
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_headcount = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\fact_headcount.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"investee_id", type text}, {"observed_date_key", Int64.Type}, {"employees", Int64.Type}, {"employees_qualifier", type text}, {"scope", type text}, {"workforce_target", Int64.Type}, {"jobs_expected_ongoing", Int64.Type}, {"jobs_expected_temporary", Int64.Type}, {"jobs_qualifier", type text}, {"is_latest", type logical}, {"source", type text}, {"source_url", type text}, {"note", type text}}, "en-AU")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

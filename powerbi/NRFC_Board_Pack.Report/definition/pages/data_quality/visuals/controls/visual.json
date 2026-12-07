@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "controls",
+  "position": {
+    "x": 24,
+    "y": 200,
+    "z": 5000,
+    "height": 260,
+    "width": 1232,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_totals"
+                    }
+                  },
+                  "Property": "test"
+                }
+              },
+              "queryRef": "control_totals.test",
+              "nativeQueryRef": "Test",
+              "displayName": "Test"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_totals"
+                    }
+                  },
+                  "Property": "basis"
+                }
+              },
+              "queryRef": "control_totals.basis",
+              "nativeQueryRef": "Basis",
+              "displayName": "Basis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_totals"
+                    }
+                  },
+                  "Property": "register"
+                }
+              },
+              "queryRef": "control_totals.register",
+              "nativeQueryRef": "Register",
+              "displayName": "Register"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_totals"
+                    }
+                  },
+                  "Property": "control"
+                }
+              },
+              "queryRef": "control_totals.control",
+              "nativeQueryRef": "Published",
+              "displayName": "Published"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_totals"
+                    }
+                  },
+                  "Property": "difference"
+                }
+              },
+              "queryRef": "control_totals.difference",
+              "nativeQueryRef": "Difference",
+              "displayName": "Difference"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "control_totals"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "control_totals.status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "control_totals"
+                  }
+                },
+                "Property": "status"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Control totals'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

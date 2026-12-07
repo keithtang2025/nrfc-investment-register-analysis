@@ -1,0 +1,106 @@
+table breaks
+	lineageTag: 65109804-1f5d-52d0-84c5-cf16bb7095a8
+
+	column break_id
+		dataType: string
+		isHidden
+		lineageTag: 54f4967b-79fd-563c-a8d9-f4d1b59f872e
+		summarizeBy: none
+		sourceColumn: break_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column check
+		dataType: string
+		lineageTag: 1ba049e7-adcc-56d2-8ea3-708e007956d6
+		summarizeBy: none
+		sourceColumn: check
+
+		annotation SummarizationSetBy = Automatic
+
+	column commitment_id
+		dataType: string
+		isHidden
+		lineageTag: 552414a8-74a1-5d1f-875f-a609b83aa7d7
+		summarizeBy: none
+		sourceColumn: commitment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column investee
+		dataType: string
+		lineageTag: 096bb2d5-1813-5bed-aedd-739ea1fa3267
+		summarizeBy: none
+		sourceColumn: investee
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_a
+		dataType: string
+		lineageTag: 7514d313-6fda-5d63-8fe4-99348194c3fd
+		summarizeBy: none
+		sourceColumn: source_a
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_a
+		dataType: string
+		lineageTag: 42d026e4-2a5b-5c11-bbd4-bdb631db9809
+		summarizeBy: none
+		sourceColumn: value_a
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_b
+		dataType: string
+		lineageTag: 7b258cd6-1e0e-5e36-ba4d-b2d515f7e655
+		summarizeBy: none
+		sourceColumn: source_b
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_b
+		dataType: string
+		lineageTag: ab0518f2-8114-5e5f-aa3e-e7f52ff4c8b2
+		summarizeBy: none
+		sourceColumn: value_b
+
+		annotation SummarizationSetBy = Automatic
+
+	column difference
+		dataType: double
+		formatString: #,0.0
+		lineageTag: fe405a46-4568-5e39-903a-6afdc4cf71c2
+		summarizeBy: sum
+		sourceColumn: difference
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: 7e16ff25-d973-5dd0-8f03-7df1b57e09f8
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column explanation
+		dataType: string
+		lineageTag: 1c0200ed-c8e5-5af5-81cb-64b47116601e
+		summarizeBy: none
+		sourceColumn: explanation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition breaks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\reports\breaks.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"break_id", type text}, {"check", type text}, {"commitment_id", type text}, {"investee", type text}, {"source_a", type text}, {"value_a", type text}, {"source_b", type text}, {"value_b", type text}, {"difference", type number}, {"severity", type text}, {"explanation", type text}}, "en-AU")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

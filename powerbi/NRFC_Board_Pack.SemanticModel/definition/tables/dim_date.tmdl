@@ -1,0 +1,96 @@
+table dim_date
+	lineageTag: ff6347c0-0b39-5255-88e3-f852ab8594b6
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: 86e653b6-bb85-51de-87d6-13b7ff948250
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: ee3d405a-c917-51f6-baf9-0bb9b1ed6f90
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		lineageTag: 12d23f8b-4d09-5474-a51a-4475dcb6ca64
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: string
+		lineageTag: 52cab5b3-6ec9-51bb-b0c9-b2f998322c0f
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a4dd0268-f215-5aad-ba19-726f56dea7d6
+		summarizeBy: none
+		sourceColumn: quarter_end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column financial_year
+		dataType: string
+		lineageTag: 16374839-0444-5d51-a5d4-ae40f076ea3e
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_quarter
+		dataType: string
+		lineageTag: f5af9f98-5dc8-58e1-90b0-f7359be2799e
+		summarizeBy: none
+		sourceColumn: financial_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column fy_quarter
+		dataType: string
+		lineageTag: 7ea32ca0-e047-529b-bf00-88b59dc19a57
+		summarizeBy: none
+		sourceColumn: fy_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: string
+		lineageTag: 7da1b47f-6c68-5cd2-a33f-44508cef8dfe
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date_key", Int64.Type}, {"date", type date}, {"calendar_year", Int64.Type}, {"calendar_quarter", type text}, {"quarter_end", type date}, {"financial_year", type text}, {"financial_quarter", type text}, {"fy_quarter", type text}, {"month", type text}}, "en-AU")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

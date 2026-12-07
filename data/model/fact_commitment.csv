@@ -1,0 +1,41 @@
+commitment_id,investee_id,instrument_id,priority_area_id,portfolio_id,announce_date_key,date_precision,contract_date_key,report_quarter_end,report_fy,amount_reported_m,amount_contracted_m,parent_commitment_id,is_follow_on,nested_in_parent,reported_priority_area,commitment_status,match_confidence,s82_row_id,contract_key,s82_source_status
+C001,E001,I-FUND,A1,P-GEN,20241119,day,20250512,2024-12-31,FY2025,100.0,40.0,,False,False,Value-add in resources,Committed,high,Q4-2024-01,FY2025-2,retrieved
+C002,E002,I-CN,A1,P-GEN,20241119,day,20250512,2024-12-31,FY2025,40.0,40.0,C001,False,True,Value-add in resources,Committed,high,Q4-2024-02,FY2025-1,retrieved
+C003,E003,I-EQ,A7,P-GEN,20241210,day,20241207,2024-12-31,FY2025,13.0,13.0,,False,False,Enabling capabilities,Committed,high,Q4-2024-03,FY2025-3,retrieved
+C004,E004,I-EQ,A7,P-GEN,20241219,day,20241206,2024-12-31,FY2025,25.0,25.0,,False,False,Enabling capabilities,Committed,high,Q4-2024-04,FY2025-4,retrieved
+C005,E005,I-CN,A7,P-GEN,20241220,day,20241213,2024-12-31,FY2025,22.5,22.5,,False,False,Enabling capabilities,Committed,high,Q4-2024-05,FY2025-5,retrieved
+C006,E006,I-CN,A1,P-GEN,20250115,day,20250114,2025-03-31,FY2025,200.0,200.0,,False,False,Value-add in resources,Committed,high,Q1-2025-01,FY2025-6,retrieved
+C007,E007,I-EQ,A4,P-GEN,20250129,day,20241220,2025-03-31,FY2025,32.0,31.6818,,False,False,Enabling capabilities,Committed,high,Q1-2025-02,FY2025-7,retrieved
+C008,E008,I-EQ,A7,P-GEN,20250325,day,20250325,2025-03-31,FY2025,15.0,15.0006,,False,False,Enabling capabilities,Committed,high,Q1-2025-03,FY2025-8,retrieved
+C009,E009,I-CN,A4,P-GEN,20250415,day,20250415,2025-06-30,FY2025,27.0,27.0,,False,False,Medical science,Committed,medium,Q2-2025-01,FY2025-9,backfilled
+C010,E010,I-FUND,A4,P-GEN,20250630,day,20250630,2025-06-30,FY2025,150.0,150.0,,False,False,Medical science,Committed,medium,Q2-2025-02,FY2025-10,backfilled
+C011,E011,I-EQ,A1,P-GEN,20250807,day,20250806,2025-09-30,FY2026,50.0,50.0,,False,False,Value-add in resources,Committed,high,Q3-2025-01,FY2026-11,retrieved
+C012,E012,I-EQ,A4,P-GEN,20250822,day,20250822,2025-09-30,FY2026,54.0,54.5,,False,False,Medical science,Committed,high,Q3-2025-02,FY2026-14,retrieved
+C013,E013,I-EQ,A7,P-GEN,20250923,day,20250826,2025-09-30,FY2026,35.0,35.0,,False,False,Enabling capabilities,Committed,high,Q3-2025-03,FY2026-12,retrieved
+C014,E014,I-EQ,A6,P-GEN,20251010,day,20251015,2025-12-31,FY2026,10.0,10.0,,False,False,Defence capability,Committed,high,Q4-2025-01,FY2026-13,retrieved
+C015,E015,I-DEBT,A6,P-GEN,20251031,day,20251028,2025-12-31,FY2026,150.0,150.0,,False,False,Defence capability,Committed,high,Q4-2025-02,FY2026-15,retrieved
+C016,E016,I-DEBT,A2,P-GEN,20251013,day,20251114,2025-12-31,FY2026,36.0,36.0,,False,False,"Value-add in agriculture, forestry and fisheries",Committed,high,Q4-2025-03,FY2026-16,retrieved
+C017,E017,I-DEBT,A5,P-GEN,20251121,day,20251126,2025-12-31,FY2026,100.0,100.0,,False,False,Renewables and low emission technologies,Committed,high,Q4-2025-04,FY2026-17,retrieved
+C018,E018,I-DEBT,A2,P-GEN,20251120,day,20251117,2025-12-31,FY2026,45.0,45.0,,False,False,"Value-add in agriculture, forestry and fisheries",Committed,high,Q4-2025-05,FY2026-18,retrieved
+C019,E019,I-EQ,A4,P-GEN,20251222,day,20251218,2025-12-31,FY2026,20.0,20.0,,False,False,Medical science,Committed,high,Q4-2025-06,FY2026-19,retrieved
+C020,E020,I-EQ,A6,P-GEN,20251201,day,20251218,2025-12-31,FY2026,75.0,75.0,,False,False,Defence capability,Committed,high,Q4-2025-07,FY2026-20,retrieved
+C021,E021,I-EQ,A7,P-GEN,20251223,day,20251223,2025-12-31,FY2026,20.0,20.0,,False,False,Enabling capabilities,Committed,high,Q4-2025-08,FY2026-22,retrieved
+C022,E022,I-EQ,A3,P-GEN,20251222,day,20251219,2025-12-31,FY2026,31.0,30.7,,False,False,Transport,Committed,high,Q4-2025-09,FY2026-21,retrieved
+C023,E023,I-EQ,A1,P-GEN,20260129,day,20260128,2026-03-31,FY2026,75.0,75.0,,False,False,Value-add in resources,Committed,high,Q1-2026-01,FY2026-31,retrieved
+C024,E024,I-EQ,A6,P-GEN,20260302,day,20260305,2026-03-31,FY2026,50.0,50.0,,False,False,Defence capability,Committed,high,Q1-2026-02,FY2026-29,retrieved
+C025,E025,I-HN,A7,P-GEN,20260310,day,20260311,2026-03-31,FY2026,200.0,200.0,,False,False,Enabling capabilities,Committed,high,Q1-2026-03,FY2026-30,retrieved
+C026,E026,I-EQ,A7,P-GEN,20260312,day,20260312,2026-03-31,FY2026,28.5,28.45,,False,False,Enabling capabilities,Committed,high,Q1-2026-04,FY2026-25,retrieved
+C027,E027,I-SAFE,A7,P-GEN,20260324,day,20260225,2026-03-31,FY2026,20.0,20.0,,False,False,Enabling capabilities,Committed,high,Q1-2026-05,FY2026-27,retrieved
+C028,E028,I-EQ,A7,P-GEN,20260421,day,20260414,2026-06-30,FY2026,10.2,10.1,,False,False,Enabling capabilities,Committed,high,Q2-2026-01,FY2026-26,retrieved
+C029,E027,I-SAFE,A7,P-GEN,20260606,day,20260522,2026-06-30,FY2026,40.0,32.15,C027,True,False,Enabling capabilities,Committed,high,Q2-2026-02,FY2026-28,retrieved
+C030,E029,I-EQ,A7,P-GEN,20260629,day,20260626,2026-06-30,FY2026,10.0,10.0,,False,False,Enabling capabilities,Committed,high,Q2-2026-03,FY2026-24,retrieved
+C031,E030,I-DEBT,A6,P-GEN,20260630,day,,2026-06-30,FY2026,245.0,,,False,False,Defence capability,Committed,high,Q2-2026-04,,retrieved
+C032,E031,I-DEBT,A7,P-GEN,20260630,day,20260630,2026-06-30,FY2026,10.0,10.0,,False,False,Value-add in resources,Committed,high,Q2-2026-05,FY2026-23,retrieved
+C033,E032,I-DEBT,A7,P-GEN,20260630,day,,2026-06-30,FY2026,120.0,,,False,False,Enabling capabilities,Committed,high,Q2-2026-06,,retrieved
+C034,E033,I-BANK,A8,P-ERP,20260401,month,20260419,2026-06-30,FY2026,430.0,430.0,,False,False,Not applicable,Committed,high,Q2-2026-07,FY2026-32,retrieved
+C035,E034,I-EQT,A7,P-GEN,20260804,day,,2026-09-30,FY2027,70.5,,,False,False,Enabling capabilities,Committed,low,Q3-2026-01,,retrieved
+C036,E035,I-EQ,A7,P-GEN,20260902,day,,2026-09-30,FY2027,70.2,,,False,False,Enabling capabilities,Committed,medium,Q3-2026-02,,retrieved
+C037,E003,I-EQ,A7,P-GEN,20260907,day,,2026-09-30,FY2027,10.0,,C003,True,False,Enabling capabilities,Committed,medium,Q3-2026-03,,retrieved
+C038,E036,I-DEBT,A1,P-GEN,20260911,day,,2026-09-30,FY2027,55.0,,,False,False,Value-add in resources,Committed,high,Q3-2026-04,,retrieved
+C039,E037,I-EQ,A6,P-GEN,20260921,day,,2026-09-30,FY2027,10.0,,,False,False,Defence capability,Committed,high,Q3-2026-05,,retrieved
+C040,E033,I-BANK,A8,P-ERP,20260701,month,,2026-09-30,FY2027,180.0,,C034,True,False,Not applicable,Committed,high,Q3-2026-06,,retrieved

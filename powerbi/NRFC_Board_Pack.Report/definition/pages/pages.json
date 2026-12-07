@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "board_overview",
+    "concentration",
+    "deal_register",
+    "deal_detail",
+    "data_quality",
+    "fa7c5e41569e97ae14f3"
+  ],
+  "activePageName": "board_overview"
+}

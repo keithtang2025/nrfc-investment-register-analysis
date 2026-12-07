@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "card4",
+  "position": {
+    "x": 639,
+    "y": 80,
+    "z": 6000,
+    "height": 104,
+    "width": 205,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% of $15bn fund"
+                }
+              },
+              "queryRef": "_Measures.% of $15bn fund",
+              "nativeQueryRef": "% of $15bn fund",
+              "displayName": "% of $15bn fund"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

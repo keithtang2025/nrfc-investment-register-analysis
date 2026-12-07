@@ -1,0 +1,58 @@
+table dim_instrument
+	lineageTag: fd6b3efc-d331-50fb-b0f6-2905d20f1399
+
+	column instrument_id
+		dataType: string
+		lineageTag: afbf54f6-3a93-5ce0-be90-0ff6960810ed
+		summarizeBy: none
+		sourceColumn: instrument_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument
+		dataType: string
+		lineageTag: 5819bd0b-b20c-504d-b183-8e2ab1da6ba2
+		summarizeBy: none
+		sourceColumn: instrument
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_class
+		dataType: string
+		lineageTag: 4130ebbf-3295-5fbb-ae88-2c179cea3fe0
+		summarizeBy: none
+		sourceColumn: instrument_class
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column s5_form
+		dataType: string
+		lineageTag: 148dafa9-cbef-5cf9-b0e5-dbd305600f44
+		summarizeBy: none
+		sourceColumn: s5_form
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_instrument = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\dim_instrument.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"instrument_id", type text}, {"instrument", type text}, {"instrument_class", type text}, {"s5_form", type text}}, "en-AU"),
+				  Custom = Table.ReplaceValue(Typed, "Program lending", "Program lending (zero-interest)", Replacer.ReplaceValue, {"instrument_class"})
+				in
+				    Custom
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

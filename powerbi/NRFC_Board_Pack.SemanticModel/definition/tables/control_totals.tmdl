@@ -1,0 +1,74 @@
+table control_totals
+	lineageTag: a1cde0e8-b8f5-599a-9586-d6c35ce160b6
+
+	column test
+		dataType: string
+		lineageTag: 09c442ca-a850-5298-9547-d201b8dcb60c
+		summarizeBy: none
+		sourceColumn: test
+
+		annotation SummarizationSetBy = Automatic
+
+	column basis
+		dataType: string
+		lineageTag: 5ba8a872-11e4-50e0-bafc-f94a6f557e87
+		summarizeBy: none
+		sourceColumn: basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column register
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 07019123-98ca-583a-aa70-b2a5ee244c95
+		summarizeBy: sum
+		sourceColumn: register
+
+		annotation SummarizationSetBy = Automatic
+
+	column control
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 296af779-f92d-5872-8eeb-254dbaebd6c9
+		summarizeBy: sum
+		sourceColumn: control
+
+		annotation SummarizationSetBy = Automatic
+
+	column difference
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f7c312a2-d832-5317-9683-6eac4984688f
+		summarizeBy: sum
+		sourceColumn: difference
+
+		annotation SummarizationSetBy = Automatic
+
+	column control_source
+		dataType: string
+		lineageTag: dab41e36-eb28-59b0-88f3-a4b49db8804e
+		summarizeBy: none
+		sourceColumn: control_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: bd618e6d-2533-58b5-957f-a1fb75b86393
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition control_totals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\reports\control_totals.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"test", type text}, {"basis", type text}, {"register", type number}, {"control", type number}, {"difference", type number}, {"control_source", type text}, {"status", type text}}, "en-AU")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

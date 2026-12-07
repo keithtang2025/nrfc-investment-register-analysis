@@ -1,0 +1,76 @@
+table fact_pipeline
+	lineageTag: 356e5ed1-c837-58d7-bd9b-fb3494bcf30c
+
+	column commitment_id
+		dataType: string
+		isHidden
+		lineageTag: 077d3132-6829-5cb9-a405-cfec62f824e1
+		summarizeBy: none
+		sourceColumn: commitment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column investee_id
+		dataType: string
+		isHidden
+		lineageTag: a0628de1-7385-5de7-ad46-33f04a55f784
+		summarizeBy: none
+		sourceColumn: investee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_area_id
+		dataType: string
+		isHidden
+		lineageTag: 8e06c78e-dcca-54e1-b55b-6c310ddb5bf3
+		summarizeBy: none
+		sourceColumn: priority_area_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column portfolio_id
+		dataType: string
+		isHidden
+		lineageTag: 9c5a287e-c89e-59da-8798-0dfd06b12f0e
+		summarizeBy: none
+		sourceColumn: portfolio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 186e1dc1-ec24-5ad1-a356-96a3ed95a490
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_limit_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 086ba8b7-81f3-5ea8-9fe3-d770727afadf
+		summarizeBy: sum
+		sourceColumn: approved_limit_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_note
+		dataType: string
+		lineageTag: 6036930d-d02e-5b13-b91b-61e74030cc07
+		summarizeBy: none
+		sourceColumn: match_note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pipeline = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\fact_pipeline.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"commitment_id", type text}, {"investee_id", type text}, {"priority_area_id", type text}, {"portfolio_id", type text}, {"status", type text}, {"approved_limit_m", type number}, {"match_note", type text}}, "en-AU")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

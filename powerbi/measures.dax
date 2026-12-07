@@ -1,0 +1,131 @@
+// NRFC investment register: DAX measures
+// Create a blank table called _Measures (Home > Enter data > OK), then add each measure to it.
+// Amounts are AUD millions.
+
+// ---------- Core ----------
+Committed ($m) =
+CALCULATE (
+    SUM ( fact_commitment[amount_reported_m] ),
+    fact_commitment[nested_in_parent] = FALSE ()
+)
+
+Contracted ($m) =
+CALCULATE (
+    SUM ( fact_commitment[amount_contracted_m] ),
+    fact_commitment[nested_in_parent] = FALSE ()
+)
+
+Committed, signed ($m) =
+CALCULATE (
+    [Committed ($m)],
+    NOT ISBLANK ( fact_commitment[contract_date_key] )
+)
+
+Not yet signed ($m) =
+[Committed ($m)] - [Committed, signed ($m)]
+
+Investments (#) =
+CALCULATE (
+    COUNTROWS ( fact_commitment ),
+    fact_commitment[nested_in_parent] = FALSE ()
+)
+
+Investees (#) =
+DISTINCTCOUNT ( fact_commitment[investee_id] )
+
+Average ticket ($m) =
+DIVIDE ( [Committed ($m)], [Investments (#)] )
+
+% of $15bn fund =
+DIVIDE ( [Committed ($m)], 15000 )
+
+Approved, not committed ($m) =
+SUM ( fact_pipeline[approved_limit_m] )
+
+// ---------- Time ----------
+// Announcement date is the active relationship; this switches to contract date.
+Committed by contract date ($m) =
+CALCULATE (
+    [Committed ($m)],
+    USERELATIONSHIP ( fact_commitment[contract_date_key], dim_date[date_key] )
+)
+
+// Stops after the latest deal so the line does not run flat to the end of the calendar.
+Cumulative committed ($m) =
+VAR lastDeal = CALCULATE ( MAX ( fact_commitment[announce_date_key] ), ALL ( dim_date ) )
+VAR periodStart = MIN ( dim_date[date_key] )
+RETURN
+    IF (
+        periodStart > lastDeal,
+        BLANK (),
+        CALCULATE ( [Committed ($m)], FILTER ( ALL ( dim_date ), dim_date[date] <= MAX ( dim_date[date] ) ) )
+    )
+
+Committed, prior FY ($m) =
+VAR thisFY = SELECTEDVALUE ( dim_date[financial_year] )
+VAR priorFY = "FY" & ( VALUE ( RIGHT ( thisFY, 4 ) ) - 1 )
+RETURN
+    CALCULATE ( [Committed ($m)], ALL ( dim_date ), dim_date[financial_year] = priorFY )
+
+Growth vs prior FY % =
+DIVIDE ( [Committed ($m)] - [Committed, prior FY ($m)], [Committed, prior FY ($m)] )
+
+// ---------- Mix and concentration ----------
+// Share of everything in the current portfolio and date selection.
+// ALL (not ALLSELECTED) so a Top N filter on the visual does not shrink the denominator.
+Share of committed % =
+DIVIDE (
+    [Committed ($m)],
+    CALCULATE ( [Committed ($m)], ALL ( dim_investee ), ALL ( dim_priority_area ), ALL ( dim_instrument ) )
+)
+
+Top 10 share % =
+VAR total = [Committed ($m)]
+VAR top10 =
+    SUMX ( TOPN ( 10, VALUES ( dim_investee[investee_id] ), [Committed ($m)] ), [Committed ($m)] )
+RETURN
+    DIVIDE ( top10, total )
+
+HHI (investee) =
+VAR total = [Committed ($m)]
+RETURN
+    SUMX ( VALUES ( dim_investee[investee_id] ), DIVIDE ( [Committed ($m)], total ) ^ 2 ) * 10000
+
+Equity and equity-like % =
+DIVIDE (
+    CALCULATE ( [Committed ($m)], dim_instrument[instrument_class] IN { "Equity", "Equity-like" } ),
+    [Committed ($m)]
+)
+
+// ---------- Data quality ----------
+Reported minus contracted ($m) =
+CALCULATE (
+    [Committed ($m)] - [Contracted ($m)],
+    NOT ISBLANK ( fact_commitment[amount_contracted_m] )
+)
+
+Breaks (#) =
+COUNTROWS ( breaks )
+
+High breaks (#) =
+CALCULATE ( COUNTROWS ( breaks ), breaks[severity] = "High" )
+
+Controls passed =
+VAR passed = CALCULATE ( COUNTROWS ( control_totals ), control_totals[status] = "Pass" )
+RETURN
+    passed & " of " & COUNTROWS ( control_totals )
+
+Low-confidence names (#) =
+CALCULATE ( COUNTROWS ( fact_commitment ), fact_commitment[match_confidence] = "low" )
+
+Employees, latest (#) =
+CALCULATE ( SUM ( fact_headcount[employees] ), fact_headcount[is_latest] = TRUE () )
+
+Ongoing jobs expected (#) =
+CALCULATE ( SUM ( fact_headcount[jobs_expected_ongoing] ), fact_headcount[is_latest] = TRUE () )
+
+Temporary jobs expected (#) =
+CALCULATE ( SUM ( fact_headcount[jobs_expected_temporary] ), fact_headcount[is_latest] = TRUE () )
+
+Investees with headcount (#) =
+CALCULATE ( COUNTROWS ( fact_headcount ), fact_headcount[is_latest] = TRUE (), NOT ISBLANK ( fact_headcount[employees] ) )

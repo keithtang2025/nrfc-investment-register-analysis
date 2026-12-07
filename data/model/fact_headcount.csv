@@ -1,0 +1,39 @@
+investee_id,observed_date_key,employees,employees_qualifier,scope,workforce_target,jobs_expected_ongoing,jobs_expected_temporary,jobs_qualifier,is_latest,source,source_url,note
+E001,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments,Fund manager; no investment page found on the NRFC site
+E002,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments,Deal made inside the RCF fund; no investment page found on the NRFC site
+E003,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/quantum-brilliance,Page gives no headcount or jobs figure
+E004,20261205,,,,,100,,up_to,True,NRFC investment page,https://www.nrf.gov.au/our-investments/myriota,Up to 100 engineering roles
+E005,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/vault-cloud,Page gives no headcount or jobs figure
+E006,20261205,,,,,350,600,approx,True,NRFC investment page,https://www.nrf.gov.au/our-investments/arafura-rare-earths-limited,Nolans Project: more than 600 construction jobs and around 350 steady-state jobs
+E007,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/harrisonai,Page gives no headcount or jobs figure
+E008,20261205,,,,,15,,up_to,True,NRFC investment page,https://www.nrf.gov.au/our-investments/quintessencelabs,Up to 15 new roles
+E009,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/polyactiva,Page gives no headcount or jobs figure
+E010,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/brandon-capital,Fund manager; page gives no headcount or jobs figure
+E011,20261205,300,over,Kathleen Valley operation,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/liontown-resources,More than 300 people; check the scope against the annual report
+E012,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/synchron,Page gives no headcount or jobs figure
+E013,20261205,130,over,Not stated,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/morse-micro,
+E014,20261205,45,exact,Not stated,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/hypersonix-launch-systems,
+E015,20261205,1100,over,Not stated,,340,,approx,True,NRFC investment page,https://www.nrf.gov.au/our-investments/australian-sovereign-defence-and-advanced-manufacturing-asdam,Approximately 340 new jobs
+E016,20261205,400,over,Not stated,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/patties-food-group,More than 400 employees and contractors
+E017,20261205,,,,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/intellihub,Page gives no headcount or jobs figure
+E018,20261205,2500,over,Australia,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/arnotts-group,Over 2500 Australian workers
+E019,20261205,,,,,40,,over,True,NRFC investment page,https://www.nrf.gov.au/our-investments/omniscient-neurotechnology,Over 40 new jobs
+E020,20261205,220,over,Not stated,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/gilmour-space-technologies,
+E021,20261205,70,over,Not stated,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/diraq,Count includes PhD students
+E022,20261205,113,exact,Not stated,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/applied-electric-vehicles,
+E023,20261205,130,approx,All operations,,120,420,up_to,True,NRFC investment page,https://www.nrf.gov.au/our-investments/alpha-hpa,Up to 420 construction jobs and 120 ongoing
+E024,20261205,170,over,Australia,,172,,exact,True,NRFC investment page,https://www.nrf.gov.au/our-investments/advanced-navigation,172 new high-skilled roles
+E025,20261205,,,,,140,,exact,True,NRFC investment page,https://www.nrf.gov.au/our-investments/macquarie-technology-group,140 skilled jobs in AI and cyber; group headcount is in the annual report
+E026,20261205,55,exact,Australia,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/liquid-instruments,
+E027,20261205,100,over,Sydney,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/silicon-quantum-computing,
+E028,20261205,33,exact,Sydney,,25,,exact,True,NRFC investment page,https://www.nrf.gov.au/our-investments/syenta,
+E029,20261205,35,exact,Not stated,185,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/southern-launch,Expects to grow to 185 full-time jobs after the funding round
+E030,20261205,1200,exact,Australia,,780,,exact,True,NRFC investment page,https://www.nrf.gov.au/our-investments/austal-defence-australia,Additional 780 WA roles from the LCH project
+E031,20261205,109,exact,Not stated,,21,,exact,True,NRFC investment page,https://www.nrf.gov.au/our-investments/emesent,21 new roles in Australia
+E032,20261205,,,,,150,150,approx,True,NRFC investment page,https://www.nrf.gov.au/our-investments/built-living,About 150 construction jobs and about 150 ongoing roles
+E033,20261205,,,,,,,,True,Not applicable,,Lending program through banks; headcount not meaningful
+E034,20261205,,,,,,,,True,Not applicable,,Investee not named
+E035,20261205,225,over,Australia,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/q-ctrl,The same page also says over 150 local staff; the higher figure is kept
+E036,20261205,,,,,11,115,exact,True,NRFC investment page,https://www.nrf.gov.au/our-investments/global-resource-recovery,115 construction jobs and 11 full-time jobs once operating
+E037,20261205,36,exact,Australia,,,,,True,NRFC investment page,https://www.nrf.gov.au/our-investments/heo,
+E038,20261205,,,,,160,200,exact,True,NRFC investment page,https://www.nrf.gov.au/our-investments/donald-mineral-sands-project,Project not yet built; 200 construction jobs and 160 ongoing

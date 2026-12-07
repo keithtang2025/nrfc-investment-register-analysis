@@ -1,0 +1,198 @@
+table fact_commitment
+	lineageTag: 3db567d4-aecd-5902-b6fa-bdd535132f48
+
+	column commitment_id
+		dataType: string
+		isHidden
+		lineageTag: 9d1d34fb-e9d1-5123-bd66-58b6e4cf4cc1
+		summarizeBy: none
+		sourceColumn: commitment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column investee_id
+		dataType: string
+		isHidden
+		lineageTag: 26874cff-9dc7-59fa-859b-8cecb5c88fe6
+		summarizeBy: none
+		sourceColumn: investee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column instrument_id
+		dataType: string
+		isHidden
+		lineageTag: 787f5dfb-8ecf-5803-9c30-2e132e676901
+		summarizeBy: none
+		sourceColumn: instrument_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_area_id
+		dataType: string
+		isHidden
+		lineageTag: f3dc038d-e783-5d9f-8341-f9d90392fdf8
+		summarizeBy: none
+		sourceColumn: priority_area_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column portfolio_id
+		dataType: string
+		isHidden
+		lineageTag: 693a3c44-413a-5359-b5ff-0540b98e9bfe
+		summarizeBy: none
+		sourceColumn: portfolio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column announce_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 51f51536-06f4-5521-9146-ae1785088cb0
+		summarizeBy: none
+		sourceColumn: announce_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_precision
+		dataType: string
+		lineageTag: 9c1e26ce-5bf6-5940-bc0c-b17e2156db8f
+		summarizeBy: none
+		sourceColumn: date_precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 11c8bd34-abf0-56c2-b265-09f1cbe2c8c1
+		summarizeBy: none
+		sourceColumn: contract_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_quarter_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: d7971e81-84b5-52b4-9560-45f68c3cdc86
+		summarizeBy: none
+		sourceColumn: report_quarter_end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column report_fy
+		dataType: string
+		lineageTag: 8a8784a5-da6d-5b9f-8970-c51ca1e4db6c
+		summarizeBy: none
+		sourceColumn: report_fy
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_reported_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e3517c93-d91d-5ee4-be1c-cb8eacaabed5
+		summarizeBy: sum
+		sourceColumn: amount_reported_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_contracted_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 667d0c4e-d4ad-5fa5-a71c-aefa255c8f90
+		summarizeBy: sum
+		sourceColumn: amount_contracted_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_commitment_id
+		dataType: string
+		isHidden
+		lineageTag: 86ba0750-c9c3-5ead-b565-bd79eaa7a37a
+		summarizeBy: none
+		sourceColumn: parent_commitment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_follow_on
+		dataType: boolean
+		lineageTag: e568fb41-be1c-5ab0-be58-2dee5e1a891b
+		summarizeBy: none
+		sourceColumn: is_follow_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column nested_in_parent
+		dataType: boolean
+		lineageTag: 62cad1ff-e4ff-52e4-bd19-e2d999a2e713
+		summarizeBy: none
+		sourceColumn: nested_in_parent
+
+		annotation SummarizationSetBy = Automatic
+
+	column reported_priority_area
+		dataType: string
+		lineageTag: 4ebc32c8-e55d-5a92-b4cd-453d3a259f0d
+		summarizeBy: none
+		sourceColumn: reported_priority_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column commitment_status
+		dataType: string
+		lineageTag: a37bc392-4970-5ff7-9e73-bf28faa0b14c
+		summarizeBy: none
+		sourceColumn: commitment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_confidence
+		dataType: string
+		lineageTag: 839be536-1ed3-582e-b2a3-1826e662f881
+		summarizeBy: none
+		sourceColumn: match_confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column s82_row_id
+		dataType: string
+		isHidden
+		lineageTag: e98fda68-2e6e-5efa-bcc4-50ff0e379989
+		summarizeBy: none
+		sourceColumn: s82_row_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_key
+		dataType: string
+		isHidden
+		lineageTag: d47e40a1-9c74-55ca-850f-156d1e000618
+		summarizeBy: none
+		sourceColumn: contract_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column s82_source_status
+		dataType: string
+		lineageTag: b1668d89-e4f5-5c32-9584-9d760e2ef62e
+		summarizeBy: none
+		sourceColumn: s82_source_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_commitment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\fact_commitment.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"commitment_id", type text}, {"investee_id", type text}, {"instrument_id", type text}, {"priority_area_id", type text}, {"portfolio_id", type text}, {"announce_date_key", Int64.Type}, {"date_precision", type text}, {"contract_date_key", Int64.Type}, {"report_quarter_end", type date}, {"report_fy", type text}, {"amount_reported_m", type number}, {"amount_contracted_m", type number}, {"parent_commitment_id", type text}, {"is_follow_on", type logical}, {"nested_in_parent", type logical}, {"reported_priority_area", type text}, {"commitment_status", type text}, {"match_confidence", type text}, {"s82_row_id", type text}, {"contract_key", type text}, {"s82_source_status", type text}}, "en-AU")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

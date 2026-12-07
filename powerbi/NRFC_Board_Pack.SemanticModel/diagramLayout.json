@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 374.05277153101542,
+        "y": 340.63051575718987
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1442.0527715310154,
+            "y": 368.31525787859493
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "4b2f3088-0427-50b6-9352-25ce4d678a35",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 269.89527563646277,
+            "y": -50
+          },
+          "nodeIndex": "breaks",
+          "nodeLineageTag": "65109804-1f5d-52d0-84c5-cf16bb7095a8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1726.0527715310154,
+            "y": 394.31525787859493
+          },
+          "nodeIndex": "control_totals",
+          "nodeLineageTag": "a1cde0e8-b8f5-599a-9586-d6c35ce160b6",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 303.66385963688725
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "ff6347c0-0b39-5255-88e3-f852ab8594b6",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 130.31678420944354,
+            "y": 651.2646516883558
+          },
+          "nodeIndex": "dim_instrument",
+          "nodeLineageTag": "fd6b3efc-d331-50fb-b0f6-2905d20f1399",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 920.97730534024458,
+            "y": 332.00897510951268
+          },
+          "nodeIndex": "dim_investee",
+          "nodeLineageTag": "0100d6ec-222f-5393-a376-a8e389840db3",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 452.20695402331569,
+            "y": 834.63051575718987
+          },
+          "nodeIndex": "dim_portfolio",
+          "nodeLineageTag": "1df1389e-9971-594c-9dce-1d554bc4ebb7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 725.38769086250079,
+            "y": 656.45959350810153
+          },
+          "nodeIndex": "dim_priority_area",
+          "nodeLineageTag": "d8adf18a-de62-5481-bcc3-17171c73169f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 417.39439746907203,
+            "y": 429.68041597995966
+          },
+          "nodeIndex": "fact_commitment",
+          "nodeLineageTag": "3db567d4-aecd-5902-b6fa-bdd535132f48",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1208.0527715310152,
+            "y": 150.02926128031891
+          },
+          "nodeIndex": "fact_headcount",
+          "nodeLineageTag": "6f4ff101-e4ba-5d75-b4d0-7beb9c3992bc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1106.981697624783,
+            "y": 655.58940668251682
+          },
+          "nodeIndex": "fact_pipeline",
+          "nodeLineageTag": "356e5ed1-c837-58d7-bd9b-fb3494bcf30c",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 9
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

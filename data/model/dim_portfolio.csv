@@ -1,0 +1,5 @@
+portfolio_id,portfolio,benchmark
+P-GEN,General,5-year Australian Government bond rate plus 2% to 3% a year
+P-NZF,Net Zero Fund,5-year Australian Government bond rate minus 1%
+P-FGF,Forestry Growth Fund,5-year Australian Government bond rate minus 1%
+P-ERP,Economic Resilience Program,No return benchmark; judged on program outcomes

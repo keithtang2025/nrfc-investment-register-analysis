@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "card5",
+  "position": {
+    "x": 1049,
+    "y": 80,
+    "z": 7000,
+    "height": 104,
+    "width": 205,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Approved, not committed ($m)"
+                }
+              },
+              "queryRef": "_Measures.Approved, not committed ($m)",
+              "nativeQueryRef": "Approved only ($m)",
+              "displayName": "Approved only ($m)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

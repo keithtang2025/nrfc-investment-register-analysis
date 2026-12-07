@@ -1,0 +1,138 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "break_log",
+  "position": {
+    "x": 480,
+    "y": 472,
+    "z": 7000,
+    "height": 236,
+    "width": 776,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "breaks"
+                    }
+                  },
+                  "Property": "break_id"
+                }
+              },
+              "queryRef": "breaks.break_id",
+              "nativeQueryRef": "ID",
+              "displayName": "ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "breaks"
+                    }
+                  },
+                  "Property": "investee"
+                }
+              },
+              "queryRef": "breaks.investee",
+              "nativeQueryRef": "Investee",
+              "displayName": "Investee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "breaks"
+                    }
+                  },
+                  "Property": "check"
+                }
+              },
+              "queryRef": "breaks.check",
+              "nativeQueryRef": "Check",
+              "displayName": "Check"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "breaks"
+                    }
+                  },
+                  "Property": "severity"
+                }
+              },
+              "queryRef": "breaks.severity",
+              "nativeQueryRef": "Severity",
+              "displayName": "Severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "breaks"
+                    }
+                  },
+                  "Property": "explanation"
+                }
+              },
+              "queryRef": "breaks.explanation",
+              "nativeQueryRef": "Explanation",
+              "displayName": "Explanation"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "breaks"
+                  }
+                },
+                "Property": "severity"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Break log'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

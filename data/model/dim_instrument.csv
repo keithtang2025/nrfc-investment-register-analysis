@@ -1,0 +1,10 @@
+instrument_id,instrument,instrument_class,s5_form
+I-EQ,Equity,Equity,Equity interest
+I-EQT,Equity transfer,Equity,Equity interest
+I-SAFE,SAFE note,Equity-like,Financial accommodation
+I-CN,Convertible note,Hybrid,Financial accommodation
+I-HN,Hybrid note,Hybrid,Financial accommodation
+I-DEBT,Debt,Debt,Financial accommodation
+I-FUND,Fund commitment,Fund,Financial accommodation
+I-BANK,Bank loan facility,Program lending,Financial accommodation
+I-TBD,Not yet set,Not yet set,Not yet set

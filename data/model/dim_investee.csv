@@ -1,0 +1,39 @@
+investee_id,investee_name,hq_state,listing_status,issuer_exchange,issuer_ticker,nrfc_security_listed,listing_note
+E001,Resource Capital Funds (RCF Innovation strategy),WA,Unlisted fund,,,No,Private markets fund commitment
+E002,Russell Mineral Equipment,QLD,Unlisted,,,No,Private company; convertible notes held via the RCF strategy
+E003,Quantum Brilliance,ACT,Unlisted,,,No,Private company
+E004,Myriota,SA,Unlisted,,,No,Private company
+E005,Vault Cloud,ACT,Unlisted,,,No,Private company (Vault Systems Pty Ltd)
+E006,Arafura Rare Earths,NT,Listed,ASX,ARU,No,Issuer is listed; NRFC holds convertible notes rather than quoted shares
+E007,Harrison.ai,NSW,Unlisted,,,No,Private company
+E008,QuintessenceLabs,ACT,Unlisted,,,No,Private company
+E009,PolyActiva,VIC,Unlisted,,,No,Private company
+E010,Brandon Capital (BB6 fund),VIC,Unlisted fund,,,No,Venture capital fund commitment
+E011,Liontown Resources,WA,Listed,ASX,LTR,Yes,Quoted shares; partly sold in FY26
+E012,Synchron,VIC,Unlisted,,,No,Private company; no IPO as of Dec 2026
+E013,Morse Micro,NSW,Unlisted,,,No,Private company
+E014,Hypersonix Launch Systems,QLD,Unlisted,,,No,Private company
+E015,Australian Sovereign Defence and Advanced Manufacturing (ASDAM),VIC,Unlisted,,,No,Private company
+E016,Patties Food Group,VIC,Unlisted,,,No,Private equity owned (borrower Piranha BidCo)
+E017,Intellihub,NSW,Unlisted,,,No,Private company
+E018,The Arnott's Group,NSW,Unlisted,,,No,Private equity owned
+E019,Omniscient Neurotechnology,NSW,Unlisted,,,No,Private company
+E020,Gilmour Space Technologies,QLD,Unlisted,,,No,Private company; no IPO plan announced as of mid-2026
+E021,Diraq,NSW,Unlisted,,,No,Private company
+E022,Applied Electric Vehicles,VIC,Unlisted,,,No,Unlisted public company (Ltd); has talked about a future ASX listing
+E023,Alpha HPA,QLD,Listed,ASX,A4N,Yes,Quoted shares
+E024,Advanced Navigation,NSW,Unlisted,,,No,Private company
+E025,Macquarie Technology Group,NSW,Listed,ASX,MAQ,No,Issuer is listed; NRFC holds hybrid notes rather than quoted shares
+E026,Liquid Instruments,ACT,Unlisted,,,No,Private company
+E027,Silicon Quantum Computing,NSW,Unlisted,,,No,Private company
+E028,Syenta,NSW,Unlisted,,,No,Private company (Spark3D Pty Ltd)
+E029,Southern Launch,SA,Unlisted,,,No,Private company
+E030,Austal Defence Australia,WA,Unlisted subsidiary of listed parent,ASX,ASB,No,Borrower is a subsidiary of ASX-listed Austal Limited
+E031,Emesent,QLD,Unlisted,,,No,Private company
+E032,Built Living,WA,Unlisted,,,No,Private company
+E033,Economic Resilience Program: participating banks,National,Listed bank counterparties,ASX,"CBA, NAB, ANZ, WBC, BOQ, BEN, JDO",No,Seven ASX-listed banks; NRFC places zero-interest facilities with them
+E034,Undisclosed (shareholding transferred from DISR),NSW,Unknown,,,Unknown,Investee not named publicly
+E035,Q-CTRL,NSW,Unlisted,,,No,Private company; Series C in Nov 2026
+E036,Global Resource Recovery,NT,Unlisted,,,No,Private company
+E037,HEO,NSW,Unlisted,,,No,Private company
+E038,Donald Rare Earth and Mineral Sands Project,VIC,Unlisted project with listed sponsors,ASX,ATR,No,Project joint venture; conditional approval only

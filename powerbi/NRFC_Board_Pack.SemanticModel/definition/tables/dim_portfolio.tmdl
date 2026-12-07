@@ -1,0 +1,51 @@
+table dim_portfolio
+	lineageTag: 1df1389e-9971-594c-9dce-1d554bc4ebb7
+
+	column portfolio_id
+		dataType: string
+		isHidden
+		lineageTag: 4b6e5dda-9120-5b49-be55-92cbd2380cb0
+		summarizeBy: none
+		sourceColumn: portfolio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column portfolio
+		dataType: string
+		lineageTag: d84af5eb-7aa5-5a8d-957a-c0236881c54f
+		summarizeBy: none
+		sourceColumn: portfolio
+
+		annotation SummarizationSetBy = Automatic
+
+	column benchmark
+		dataType: string
+		lineageTag: 9686e499-5b56-55f7-be34-3ba25537ec91
+		summarizeBy: none
+		sourceColumn: benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	column mandate_cap_m
+		dataType: double
+		lineageTag: 47aaff97-c98c-404a-b0de-28c3d97d3575
+		summarizeBy: sum
+		sourceColumn: mandate_cap_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_portfolio = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RepoPath & "\data\model\dim_portfolio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"portfolio_id", type text}, {"portfolio", type text}, {"benchmark", type text}}, "en-AU"),
+				  Custom = Table.AddColumn(Typed, "mandate_cap_m", each if [portfolio_id] = "P-ERP" then 1000 else if [portfolio_id] = "P-NZF" then 5000 else if [portfolio_id] = "P-FGF" then 150 else null, type number)
+				in
+				    Custom
+
+	annotation PBI_ResultType = Table
+
