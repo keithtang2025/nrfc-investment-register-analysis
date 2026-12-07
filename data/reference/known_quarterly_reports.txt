@@ -1,0 +1,16 @@
+# NRFC quarterly investment reports already reflected in data/raw/s82_quarterly_reports.csv.
+# One line per quarter as YYYY Qn (calendar quarter, as NRFC names them, e.g. "3rd quarter 2026" = 2026 Q3).
+# After adding a new report's rows to the raw data, add its line here and close the GitHub issue.
+2023 Q3
+2023 Q4
+2024 Q1
+2024 Q2
+2024 Q3
+2024 Q4
+2025 Q1
+2025 Q2
+2025 Q3
+2025 Q4
+2026 Q1
+2026 Q2
+2026 Q3

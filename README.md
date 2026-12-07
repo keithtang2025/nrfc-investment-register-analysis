@@ -101,7 +101,11 @@ python src/reconcile.py
 pytest
 ```
 
-GitHub Actions rebuilds the model and runs the tests on every push.
+GitHub Actions rebuilds the model and runs the tests on every push, and again every week.
+
+## Keeping it current
+
+NRFC publishes an investment report each quarter. A weekly GitHub Action (`check-new-report.yml`) reads NRFC's reporting page, compares the quarters listed there with [data/reference/known_quarterly_reports.txt](data/reference/known_quarterly_reports.txt), and opens a GitHub issue when a new report appears. New reports are added by hand, so every new row is reviewed for investee matching and priority area before it reaches the register. The issue lists the update steps.
 
 To open the report, see [powerbi/README.md](powerbi/README.md). Setup takes two minutes: point the `RepoPath` parameter at your copy of this repository and refresh.
 

@@ -1,0 +1,43 @@
+name: Check for new NRFC quarterly report
+
+on:
+  schedule:
+    # Weekly, Mondays 22:41 UTC (Tuesday morning in Sydney)
+    - cron: "41 22 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: check
+        run: python src/check_new_report.py --github-output
+      - name: Open an issue for each new report
+        if: steps.check.outputs.new != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW: ${{ steps.check.outputs.new }}
+        run: |
+          IFS=',' read -ra QUARTERS <<< "$NEW"
+          for q in "${QUARTERS[@]}"; do
+            title="New NRFC quarterly investment report: $q"
+            if gh issue list --state open --search "in:title \"$title\"" --json title --jq '.[].title' | grep -Fxq "$title"; then
+              echo "Issue already open for $q"
+              continue
+            fi
+            gh issue create --title "$title" --body "NRFC has published its investment report for $q on https://www.nrf.gov.au/who-we-are/our-governance/reporting
+
+          To update the register:
+          1. Add the report's rows to data/raw/s82_quarterly_reports.csv (and data/reference/commitment_map.csv for any new investee).
+          2. Run python src/build_register.py, python src/reconcile.py and pytest.
+          3. Add \"$q\" to data/reference/known_quarterly_reports.txt.
+          4. Refresh the Power BI report, update the coverage date in README.md, and close this issue."
+          done

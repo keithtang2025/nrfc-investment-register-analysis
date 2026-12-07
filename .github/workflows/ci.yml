@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Weekly rebuild and test, Mondays 22:17 UTC (Tuesday morning in Sydney)
+    - cron: "17 22 * * 1"
 
 jobs:
   build:
