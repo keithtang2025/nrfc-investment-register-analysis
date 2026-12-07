@@ -2,7 +2,7 @@
 
 An independent, reporting-ready register of every investment the National Reconstruction Fund Corporation (NRFC) has disclosed. It is built only from public sources, modelled as a star schema for Power BI, reconciled to NRFC's own published totals, and presented as a board-style Power BI report.
 
-**Coverage:** 40 commitments plus 1 conditional approval, from the first deal (Nov 2024) to the quarter ending 30 Sep 2026.
+**Coverage:** 39 investments (40 commitment records, one of which, a $40m deal made from inside the RCF fund commitment, is not counted twice) plus 1 conditional approval of up to $110m, from the first deal (Nov 2024) to the quarter ending 30 Sep 2026.
 
 > **Disclaimer.** This is a personal portfolio project. It is not affiliated with, endorsed by or produced for the National Reconstruction Fund Corporation or the Australian Government. All figures come from public documents listed under [Sources](#sources). Where those documents disagree, the differences are reported in the break log rather than resolved by assumption. Nothing here is investment advice.
 
