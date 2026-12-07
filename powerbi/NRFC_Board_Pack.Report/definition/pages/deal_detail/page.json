@@ -1,9 +1,50 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "deal_detail",
   "displayName": "Deal detail",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "97acddd53235463dc502",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_investee"
+              }
+            },
+            "Property": "investee_name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "bf73c0102227c2f5fe15",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "b965a8e04cf164cc3f8e",
+        "boundFilter": "97acddd53235463dc502",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_investee"
+              }
+            },
+            "Property": "investee_name"
+          }
+        }
+      }
+    ]
+  },
   "visibility": "HiddenInViewMode"
 }

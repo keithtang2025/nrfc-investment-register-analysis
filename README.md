@@ -6,7 +6,20 @@ An independent, reporting-ready register of every investment the National Recons
 
 > **Disclaimer.** This is a personal portfolio project. It is not affiliated with, endorsed by or produced for the National Reconstruction Fund Corporation or the Australian Government. All figures come from public documents listed under [Sources](#sources). Where those documents disagree, the differences are reported in the break log rather than resolved by assumption. Nothing here is investment advice.
 
-![Board overview](docs/images/01_board_overview.png)
+![Report walkthrough](docs/images/nrfc_demo.gif)
+
+A 56-second captioned walkthrough is in [docs/demo/NRFC_Power_BI_demo.mp4](docs/demo/NRFC_Power_BI_demo.mp4).
+
+## Quick start: open the report
+
+You need a Windows PC and Power BI Desktop (free from the Microsoft Store). Python is not needed: the ready-made model files are already in `data/model/`.
+
+1. **Download the repo.** Click the green **Code** button, then **Download ZIP**, and unzip it somewhere simple, for example `C:\Projects\`. The folder will be called `nrfc-investment-register-analysis-main`. (With git: `git clone https://github.com/keithtang2025/nrfc-investment-register-analysis.git`.)
+2. **Open the report.** Double-click `powerbi\NRFC_Board_Pack.pbip`. If Power BI asks about preview features, turn on the PBIP and TMDL options under File > Options > Preview features, then reopen the file.
+3. **Point it at the data.** The visuals start empty because the data path is a placeholder. Go to Home > Transform data > Edit parameters, set `RepoPath` to the unzipped folder, for example `C:\Projects\nrfc-investment-register-analysis-main` (no trailing backslash), click OK, then **Refresh**.
+4. **Explore.** Use the Financial year and Portfolio slicers, and right-click any deal in the Deal register to drill through to its detail and breaks.
+
+No Power BI? The screenshots below and the walkthrough video show every page.
 
 ## Why this exists
 
@@ -36,6 +49,8 @@ Plus 19 deal-level breaks: rounding and USD conversion, a fund commitment shown 
 | Deal detail | Drill-through page for one investee (hidden) |
 | Data quality | Control totals against NRFC's published figures, and the break log |
 | Mandate | Sub-fund capacity against the caps in the 2026 Investment Mandate |
+
+![Board overview](docs/images/01_board_overview.png)
 
 | Concentration and mix | Data quality |
 |---|---|

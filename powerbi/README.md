@@ -16,7 +16,7 @@
 1. Open `NRFC_Board_Pack.pbip` in Power BI Desktop (July 2025 or later). If it asks about preview features, turn on "Power BI Project (.pbip) save option", "Store semantic model using TMDL format" and "Store reports using enhanced metadata format (PBIR)" under File > Options > Preview features, then reopen.
 2. Home > Transform data > Edit parameters. Set `RepoPath` to this repo's folder on your PC, for example `C:\Users\<you>\Documents\GitHub\nrfc-investment-register` (no trailing backslash).
 3. Click Refresh.
-4. One manual step: open the hidden Deal detail page, and drag `dim_investee[investee_name]` into Drill through in the Visualizations pane.
+4. Right-click any deal in the Deal register and choose Drill through > Deal detail to see that investee's commitments and breaks.
 
 ## Generated version vs this version
 
@@ -24,6 +24,6 @@ The committed project is the source of truth. It contains changes made by hand i
 
 - Measures `% signed`, `Bar colour (portfolio)`, `Sub-fund cap ($m)`, `Sub-fund committed ($m)` and `Sub-fund used %`, and `KEEPFILTERS` in `Equity and equity-like %`. The full, current DAX is in `NRFC_Board_Pack.SemanticModel/definition/tables/_Measures.tmdl`.
 - Power Query steps that relabel ERP rows to match the Investment Mandate and add `dim_portfolio[mandate_cap_m]`.
-- The board overview layout, the conditional bar colours, the concentration page's edit interactions, and the Mandate page.
+- The board overview layout, the conditional bar colours, the concentration page's edit interactions, the Deal detail drill-through on `dim_investee[investee_name]`, and the Mandate page.
 
 Running `python powerbi/build_pbip.py` rebuilds the original generated version and overwrites these changes, so only use it to start again from scratch. The CI workflow runs it on the build server to check that it still works; it does not change the committed project.
